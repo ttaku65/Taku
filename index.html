@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Taku Jakarasi — Computer Science graduate building a career in application support, technical operations and quality assurance." />
+  <title>TAKU — Systems, Support & Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f4f0e8;--ink:#20201e;--muted:#77736c;--line:#d6d0c5;--accent:#a47b52;--white:#fbfaf7;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none} .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .wordmark{font-family:var(--serif);font-size:25px;letter-spacing:.13em}.wordmark small{font:10px var(--mono);letter-spacing:.12em;color:var(--muted);display:block;margin-top:-2px}
+    nav{display:flex;gap:27px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}nav a{transition:color .2s}nav a:hover{color:var(--accent)}
+    .issue{font:10px var(--mono);color:var(--muted);letter-spacing:.1em}
+    .hero{padding:42px 0 64px;border-bottom:1px solid var(--line)}
+    .eyebrow{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:7%;align-items:center;margin-top:24px}
+    h1{font:clamp(64px,10vw,140px)/.86 var(--serif);font-weight:500;letter-spacing:-.065em;margin:0 0 26px}
+    h1 em{font-weight:500;color:var(--accent)} .hero-copy{max-width:570px;font-size:17px;line-height:1.65;color:#55514b}
+    .hero-copy strong{color:var(--ink);font-weight:600}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid var(--ink);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+    .btn.primary{background:var(--ink);color:var(--white)}.btn:hover{background:var(--accent);border-color:var(--accent);color:white}
+    .portrait-wrap{position:relative;max-width:430px;margin-left:auto}
+    .portrait-wrap:before{content:"";position:absolute;inset:15px -15px -15px 15px;border:1px solid var(--accent);z-index:0}
+    .portrait{display:block;width:100%;height:520px;object-fit:cover;object-position:center 42%;position:relative;z-index:1;filter:saturate(.88)}
+    .portrait-note{position:absolute;z-index:2;bottom:15px;left:-30px;background:var(--paper);padding:11px 14px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .hero-foot{display:flex;justify-content:space-between;margin-top:44px;font:10px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    section{padding:74px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px}
+    .section-no{font:10px var(--mono);color:var(--accent);letter-spacing:.14em}.section-title{font:clamp(34px,5vw,58px)/1 var(--serif);font-weight:500;letter-spacing:-.04em;margin:8px 0}
+    .section-kicker{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:10%}.pullquote{font:italic 30px/1.25 var(--serif);max-width:330px}.about-text{font-size:15px;line-height:1.85;color:#55514b}.about-text p{margin:0 0 16px}.about-text strong{color:var(--ink)}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .cap{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:180px}.cap .num{font:10px var(--mono);color:var(--accent)}.cap h3{font:24px var(--serif);font-weight:500;margin:24px 0 9px}.cap p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+    .work-list{border-top:1px solid var(--line)}.work{display:grid;grid-template-columns:80px 1fr 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+    .work-no{font:11px var(--mono);color:var(--accent)}.work h3{font:25px var(--serif);font-weight:500;margin:0}.work p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.tag{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--line);padding:7px 9px;white-space:nowrap}
+    .approach{display:grid;grid-template-columns:1fr 1fr;gap:8%}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}.step span{font:10px var(--mono);color:var(--accent)}.step h3{font:19px var(--serif);font-weight:500;margin:0 0 4px}.step p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+    .contact{background:#242320;color:var(--white);padding:72px 0}.contact .section-no{color:#c6a47e}.contact h2{font:clamp(44px,7vw,86px)/.95 var(--serif);font-weight:500;letter-spacing:-.05em;max-width:780px;margin:18px 0 25px}.contact p{color:#c9c4bb;max-width:560px;line-height:1.7;font-size:14px}.contact .btn{border-color:#b9a58c;color:var(--white);margin-top:15px}.contact .btn.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+    footer{padding:22px 0;display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+    .welcome{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
+    .welcome.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .welcome-inner{width:min(1120px,100%);min-height:min(760px,calc(100vh - 48px));border:1px solid var(--line);padding:clamp(22px,5vw,58px);display:grid;grid-template-columns:1.1fr .9fr;gap:6%;align-items:center;position:relative;overflow:hidden}
+    .welcome-meta{position:absolute;top:22px;left:clamp(22px,5vw,58px);right:clamp(22px,5vw,58px);display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+    .welcome-copy{padding-top:32px}.welcome-kicker{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    .welcome h2{font:clamp(48px,7vw,92px)/.94 var(--serif);font-weight:500;letter-spacing:-.06em;margin:20px 0}
+    .welcome h2 em{color:var(--accent);font-weight:500}
+    .typing-line{font-size:clamp(14px,1.8vw,18px);line-height:1.7;color:#625d55;min-height:58px;max-width:490px}
+    .typing-line .cursor{display:inline-block;width:1px;height:1.1em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink .8s steps(2,start) infinite}
+    @keyframes blink{to{visibility:hidden}}
+    .welcome-enter{margin-top:22px;cursor:pointer;background:var(--ink);color:var(--white);border:1px solid var(--ink);padding:15px 22px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;transition:.2s}
+    .welcome-enter:hover{background:var(--accent);border-color:var(--accent)}
+    .welcome-photo{position:relative;max-width:390px;width:100%;margin-left:auto}
+    .welcome-photo:before{content:"";position:absolute;inset:13px -13px -13px 13px;border:1px solid var(--accent)}
+    .welcome-photo img{width:100%;height:min(590px,65vh);object-fit:cover;object-position:center 42%;display:block;position:relative}
+    .welcome-caption{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+    @media(max-width:700px){.welcome-inner{grid-template-columns:1fr;gap:25px;align-content:center;padding:25px;min-height:calc(100vh - 32px)}.welcome-meta{left:25px;right:25px;top:17px}.welcome-copy{padding-top:45px}.welcome h2{font-size:clamp(48px,13vw,72px);margin:14px 0}.welcome-photo{width:52%;max-width:230px;margin:0 auto 8px}.welcome-photo img{height:clamp(190px,29vh,270px)}.welcome-caption{margin-top:12px}.typing-line{min-height:50px}.welcome-enter{margin-top:12px}}
+
+    @media(max-width:760px){.wrap{width:min(100% - 32px,560px)}nav{gap:12px;font-size:8px}.issue{display:none}.hero-grid,.about-grid,.approach{grid-template-columns:1fr}.hero-grid{gap:42px}.portrait-wrap{margin:0 auto;width:85%}.portrait{height:440px}.hero-foot{gap:15px;flex-wrap:wrap}.cap-grid{grid-template-columns:1fr 1fr}.work{grid-template-columns:35px 1fr;gap:8px}.work p{grid-column:2}.work .tag{grid-column:2;justify-self:start}.pullquote{margin-bottom:20px}.section-head{align-items:flex-start;gap:20px;flex-direction:column}}
+    @media(max-width:420px){nav{gap:8px;font-size:7px}.cap-grid{grid-template-columns:1fr}.cap{min-height:0}.portrait{height:390px}h1{font-size:68px}}
+  </style>
+</head>
+<body>
+
+  <div class="welcome" id="welcome" aria-label="Portfolio welcome screen">
+    <div class="welcome-inner">
+      <div class="welcome-meta"><span>TAKU — DIGITAL JOURNAL</span><span>VOL. 01 / 2026</span></div>
+      <div class="welcome-copy">
+        <div class="welcome-kicker">A little curiosity. A lot of problem-solving.</div>
+        <h2>Hi, I’m<br><em>Taku.</em></h2>
+        <div class="typing-line"><span id="typed-intro"></span><span class="cursor" aria-hidden="true"></span></div>
+        <button class="welcome-enter" id="enter-portfolio" type="button">Enter portfolio</button>
+        <div class="welcome-caption">Application Support · Systems · QA</div>
+      </div>
+      <div class="welcome-photo">
+        <img src="assets/taku-portrait.png" alt="Portrait of Taku Jakarasi">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="wordmark" href="#home">TAKU<small>INDEPENDENT PROFILE / 2026</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#what-i-do">What I do</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="issue">VOL. 01 — POLAND</div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="eyebrow">Computer Science graduate · Application support · Systems</div>
+        <div class="hero-grid">
+          <div>
+            <h1>People.<br>Systems.<br><em>Solutions.</em></h1>
+            <p class="hero-copy">I’m Taku — a Computer Science graduate with experience in customer-facing operations, system-related issue handling and data accuracy. I’m building my career in <strong>Application Support, Technical Operations and Quality Assurance.</strong></p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#work">Explore my work</a>
+              <a class="btn" href="#contact">Get in touch</a>
+            </div>
+          </div>
+          <div class="portrait-wrap">
+            <img class="portrait" src="assets/taku-portrait.png" alt="Portrait of Taku Jakarasi">
+            <div class="portrait-note">A practical mind. A people-first approach.</div>
+          </div>
+        </div>
+        <div class="hero-foot"><span>Based in Lublin, Poland</span><span>Open to junior opportunities</span><span>English-speaking teams</span></div>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><div><div class="section-no">01 / THE PERSON</div><h2 class="section-title">A little about me.</h2></div><div class="section-kicker">Curious by nature. Practical by approach.</div></div>
+        <div class="about-grid">
+          <div class="pullquote">“Good support is more than fixing a problem. It’s making the next step clear.”</div>
+          <div class="about-text">
+            <p>I hold a <strong>B.Eng. in Computer Science from Lubelska Akademia WSEI</strong>. Alongside my technical education, I’ve worked in busy customer and operations environments where accuracy, communication and follow-through matter.</p>
+            <p>At American Express Global Business Travel, I support customers with booking, transaction and platform-related questions, investigate issues and coordinate escalations. At Secret Escapes, I worked with CMS workflows and validated product, supplier and pricing information.</p>
+            <p>I enjoy understanding how systems work, finding where something has gone wrong and explaining the solution in a way people can use. I’m now looking for a junior role where I can grow through real systems, real users and a supportive technical team.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="what-i-do">
+        <div class="section-head"><div><div class="section-no">02 / CAPABILITIES</div><h2 class="section-title">What I do.</h2></div><div class="section-kicker">The work I’m ready to contribute to</div></div>
+        <div class="cap-grid">
+          <article class="cap"><div class="num">01</div><h3>Application Support</h3><p>Investigating user issues, gathering details, documenting cases, communicating updates and coordinating escalations.</p></article>
+          <article class="cap"><div class="num">02</div><h3>Technical Support</h3><p>Helping users navigate systems, checking symptoms, following a logical troubleshooting process and keeping people informed.</p></article>
+          <article class="cap"><div class="num">03</div><h3>Data & Systems</h3><p>Data validation, CMS workflows, database concepts and foundational SQL knowledge.</p></article>
+          <article class="cap"><div class="num">04</div><h3>QA & Testing</h3><p>Software testing foundations, careful checking, documenting findings and a growing interest in UAT.</p></article>
+          <article class="cap"><div class="num">05</div><h3>Operations</h3><p>Prioritising requests, following processes, maintaining accurate records and supporting smooth day-to-day work.</p></article>
+          <article class="cap"><div class="num">06</div><h3>Web Technologies</h3><p>Foundational experience with HTML, CSS, JavaScript, React and TypeScript from academic and personal practice.</p></article>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-head"><div><div class="section-no">03 / SELECTED EXPERIENCE</div><h2 class="section-title">Things I’ve worked on.</h2></div><div class="section-kicker">Experience & learning in progress</div></div>
+        <div class="work-list">
+          <article class="work"><div class="work-no">01</div><h3>Customer & platform support</h3><p>American Express Global Business Travel · Supporting booking and transaction questions, investigating issues, recording cases and coordinating escalations.</p><span class="tag">Professional experience</span></article>
+          <article class="work"><div class="work-no">02</div><h3>CMS & data quality</h3><p>Secret Escapes · Validating product, supplier and pricing information; contributed to a 30% improvement in product-loading accuracy.</p><span class="tag">Professional experience</span></article>
+          <article class="work"><div class="work-no">03</div><h3>SiteNova</h3><p>A small-business website project focused on clear information, useful customer journeys and practical digital solutions.</p><span class="tag">Independent project</span></article>
+          <article class="work"><div class="work-no">04</div><h3>Support & testing labs</h3><p>Personal learning area for documenting troubleshooting scenarios, SQL practice and software testing examples. More case studies will be added as they are completed.</p><span class="tag">In progress</span></article>
+        </div>
+      </section>
+
+      <section id="approach">
+        <div class="section-head"><div><div class="section-no">04 / HOW I WORK</div><h2 class="section-title">A clear way forward.</h2></div><div class="section-kicker">How I approach a problem</div></div>
+        <div class="approach">
+          <div class="about-text"><p>I like to keep problem-solving structured and understandable. I start with what the user is experiencing, collect the facts, check what I can safely verify and make sure the right people have the information they need.</p><p>I’m early in my specialist career, so I’m honest about what I know and proactive about learning what I don’t. I value clear documentation, calm communication and taking ownership of the next step.</p></div>
+          <div class="steps">
+            <div class="step"><span>01</span><div><h3>Understand</h3><p>Clarify the issue, who is affected and what outcome is needed.</p></div></div>
+            <div class="step"><span>02</span><div><h3>Investigate</h3><p>Gather details, check available information and work through likely causes.</p></div></div>
+            <div class="step"><span>03</span><div><h3>Communicate</h3><p>Explain findings, next steps and any workaround in plain language.</p></div></div>
+            <div class="step"><span>04</span><div><h3>Follow through</h3><p>Document the outcome, escalate when needed and confirm the handover.</p></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-no">05 / LET’S CONNECT</div>
+      <h2>Good work starts with a good conversation.</h2>
+      <p>I’m open to junior opportunities in Application Support, Technical Support, Product Support, IT Operations and Quality Assurance — particularly within international, English-speaking teams.</p>
+      <a class="btn primary" href="mailto:takujakarasi@icloud.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/taku-jakarasi/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn" href="https://github.com/ttaku65" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </section>
+  <div class="wrap"><footer><span>© 2026 TAKU JAKARASI</span><span>APPLICATION SUPPORT / SYSTEMS / QA</span><span>MADE WITH INTENTION</span></footer></div>
+
+  <script>
+    (() => {
+      const message = "I’m a Computer Science graduate who loves making technology make sense.";
+      const target = document.getElementById("typed-intro");
+      const welcome = document.getElementById("welcome");
+      const enter = document.getElementById("enter-portfolio");
+      let index = 0;
+      function typeNext() {
+        if (!target || index >= message.length) return;
+        target.textContent += message.charAt(index++);
+        window.setTimeout(typeNext, 34);
+      }
+      window.setTimeout(typeNext, 450);
+      enter.addEventListener("click", () => {
+        welcome.classList.add("hidden");
+        document.body.style.overflow = "";
+        window.setTimeout(() => welcome.remove(), 750);
+      });
+      document.body.style.overflow = "hidden";
+    })();
+  </script>
+
+</body>
+</html>
